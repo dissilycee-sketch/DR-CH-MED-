@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تعلّم واختبر معلوماتك — الدكتور محمد</title>
+
+  <!-- خطوط -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- ستايل خارجي -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden></div>
+
+  <main class="app">
+    <header class="header">
+      <h1 class="title">تعلّم واختبر معلوماتك مع الدكتور محمد</h1>
+    </header>
+
+    <!-- شاشة الإدخال والاختيار -->
+    <section class="card login-card" id="welcomeCard">
+      <form id="studentForm" autocomplete="off" onsubmit="return false;">
+        <div class="field">
+          <label>الاسم</label>
+          <input type="text" id="firstName" placeholder="ادخل اسمك" required />
+        </div>
+        <div class="field">
+          <label>اللقب</label>
+          <input type="text" id="lastName" placeholder="ادخل لقبك" required />
+        </div>
+
+        <div class="buttons">
+          <button type="button" class="btn matter" id="btnMath">اختبر معلوماتك في الرياضيات</button>
+          <button type="button" class="btn energy" id="btnPhys">اختبر معلوماتك في الفيزياء</button>
+          <button type="button" class="btn purple" id="btnSci">اختبر معلوماتك في العلوم</button>
+        </div>
+
+        <p class="small-note">اختر المادة للبدء — الأسئلة تطرح واحدًا تلو الآخر. يتم حفظ المحاولات محلياً.</p>
+      </form>
+    </section>
+
+    <!-- واجهة الاختبار -->
+    <section class="card quiz-card" id="quizCard" style="display:none;">
+      <div class="quiz-top">
+        <div>
+          <div class="student-name" id="studentDisplay"></div>
+          <div class="subject-name" id="subjectDisplay"></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-text"><span id="qCurrent">1</span>/<span id="qTotal">30</span></div>
+          <div class="progress">
+            <div class="bar"><div class="bar-fill" id="progressFill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-area" id="questionArea">
+        <!-- سؤال يظهر هنا عبر app.js -->
+      </div>
+
+      <div class="quiz-actions">
+        <button id="prevBtn" class="btn ghost">السابق</button>
+        <button id="nextBtn" class="btn primary">التالي</button>
+        <button id="finishBtn" class="btn gold" style="display:none">انتهيت — صحّح</button>
+      </div>
+    </section>
+
+    <!-- النتائج -->
+    <section class="card result-card" id="resultCard" style="display:none;">
+      <h2>النتيجة النهائية</h2>
+      <div class="result-summary">
+        <div class="score" id="scorePct">0%</div>
+        <div class="stars" id="stars"></div>
+        <div class="advice" id="advice"></div>
+        <div class="student-final" id="studentFinal"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="retryBtn" class="btn primary">أعد الاختبار</button>
+        <button id="homeBtn" class="btn ghost">العودة للرئيسية</button>
+      </div>
+
+      <div class="details" id="detailsArea"></div>
+    </section>
+
+    <div class="designer">Designed by DR .CHOUIDIRA MOHAMED</div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
